@@ -1,0 +1,39 @@
+@startuml
+title University Library Management System - Class Diagram
+
+class Student {
+  - studentId: String
+  - name: String
+  - departmentEmail: String
+  - borrowedBooks: List<Book>
+  + getStudentId(): String
+  + getName(): String
+  + getBorrowedBooks(): List<Book>
+  + addBorrowedBook(book: Book): void
+}
+
+class Book {
+  - isbn: String
+  - title: String
+  - author: String
+  - availableCopies: int
+  + isAvailable(): boolean
+  + decrementCopies(): void
+  + incrementCopies(): void
+}
+
+class LibraryService {
+  - students: Map<String, Student>
+  - catalog: Map<String, Book>
+  + addStudent(student: Student): boolean
+  + addBook(book: Book): boolean
+  + getAvailableBooks(): List<Book>
+  + borrowBook(studentId: String, isbn: String): boolean
+  + getStudentBorrowedBooks(studentId: String): List<Book>
+}
+
+LibraryService "1" o-- "0..*" Student : manages
+LibraryService "1" o-- "0..*" Book : catalogs
+Student "0..*" -- "0..*" Book : borrows
+
+@enduml
